@@ -1,119 +1,150 @@
-## Initital Commit 10 March 2018
+# i3-starterpack
+
+*Initial commit: March 10, 2018*
 
 ## Introduction
-A simple guide (and example of configuration) to install i3 and its and essential packages and make them look eye candy, 
-or at least make them not ugly.
 
-Example configuration in this repo is pretty simple, minimal, and easy to be understood, without reducing the usability.
-Only contains about 140 lines of i3 configuration, pretty stock without any custom script, custom packages, and custom patch.
-This is my daily i3 configuration by the way. 
-And this configuration only use packages that available on most Distros main repository.
-So You don't need AUR, PPA, xbps-src, or sudo make install. 
+A simple guide (and sample configuration) for installing **i3** along with its essential packages and giving them a bit of eye candy—or at least keeping them from looking bare-bones.
 
-I'm using Debian, with i3 stock metapackages (i3wm, i3bar, i3status, i3lock, i3-sensible-terminal, and i3-dmenu-desktop), so does this guide.
-Hence I name this repo *i3-starterpack*.
-So, the installation guide here will use Debian command & package name. <br />
+The configuration in this repository is minimal, straightforward, and easy to understand without sacrificing usability. It contains only about 140 lines of i3 configuration—mostly stock, with no custom scripts, custom packages, or patches. In fact, this is my daily driver i3 setup. Everything here relies only on packages available in the official repositories of most Linux distributions, so you won't need the AUR, PPAs, `xbps-src`, or `sudo make install`.
+
+I use Debian with the stock `i3` metapackage (which pulls in `i3-wm`, `i3bar`, `i3status`, `i3lock`, `i3-sensible-terminal`, and `i3-dmenu-desktop`), which is why I named this repository *i3-starterpack*. Accordingly, the installation commands and package names below are written for Debian.
 
 ## Preview
-![clean](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/clean.png) <br />
-**Clean**, without any opened app. Only i3bar is visible. <br />
 
-![rofi](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/launcher.png) <br />
-**dmenu**, for launching app. The i3-dmenu-desktop version only shows desktop apps. A minimal start menu replacement. <br />
+![clean](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/clean.png)
 
-![fullscreen](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/monocle.png) <br />
-**Fullscreen**, when I write this guide using Vim inside URxvt. When only one window opened, the gaps and borders automatically disappear. <br />
+**Clean** — No open applications; only `i3bar` is visible.
 
-![splitscreen](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/split.png) <br />
-**Splitscreen**, I open cmus music player on the right. When two windows opened, they will be separated by gaps and borders. <br />
+![dmenu](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/launcher.png)
 
-![floating](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/floating.png) <br />
-**Floating**, for show-off. <br />
+**dmenu** — Application launcher (`i3-dmenu-desktop`), which filters for desktop applications as a minimal Start menu replacement.
 
-![floating](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/lockscreen.png) <br />
-**Lockscreen**. using i3lock
+![monocle](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/monocle.png)
+
+**Single Window** — Writing this guide in Vim inside URxvt. When only one window is open, gaps and borders disappear automatically.
+
+![splitscreen](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/split.png)
+
+**Splitscreen** — `cmus` music player open on the right. When two or more windows are open, they are separated by gaps and borders.
+
+![floating](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/floating.png)
+
+**Floating** — Floating windows, just to show off the layout.
+
+![lockscreen](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/master/preview/lockscreen.png)
+
+**Lockscreen** — Locked using `i3lock`.
+
 ## Disclaimer
-I'm not a Pro. I just started learning Linux a couple years ago. And I'm not an IT guy. So, probably this guide will have some mistakes.
+
+I'm not a pro—I only started learning Linux a couple of years ago, and I don't work in IT. Because of that, there may still be a few rough edges or mistakes in this guide. Feel free to open an issue or pull request if you spot anything!
 
 ## Why i3?
-i3 is (arguably) the most easiest tiling window manager to learn and configure. 
-And i3 has a really good documentation, including example command and troubleshooting.
-The community is also quite large. You will easily get more customization examples.
-So, I really recommend You to start from i3 if You want learn Linux customization.
-After You can handle i3, You can try more advanced window managers. 
-i3 is my first tiling window manager by the way :relaxed: <br />
+
+i3 is arguably the easiest tiling window manager to learn and configure. It has thorough, well-written documentation complete with example commands and troubleshooting tips, and its community is large enough that you can easily find inspiration and customization examples.
+
+If you're looking to get into Linux desktop customization, I really recommend starting with i3. Once you feel comfortable with how tiling window managers work, you can always branch out to more complex ones later. i3 was my very first tiling window manager, by the way :relaxed:
 
 ## Requirements
-- At least a working Desktop Environtment or Window Manager (I'm sure You already have it).
-Why? Just to make sure already have some essential packages like Xorg, Display Manager, Sound Mixer, Network Manager, etc.
-- My recommendation is start from Xfce. It's quite minimal for a Desktop Environtment. And We can use some of its useful components later.
-Like file manager, text editor, power manager, clipman, task manager, or maybe its settings daemon.
-- Willing to learn, patience, and ability to use Google for fixing problems.
-- Not give up easily.
-- Some great musics for companion. 
-- :coffee: <br />
+
+- **A working Desktop Environment or Window Manager** (which you likely already have). This ensures essential components like Xorg, a display manager, an audio mixer, and NetworkManager are already set up.
+  - *Tip:* Starting from **Xfce** works especially well. It is lightweight, and you can reuse helpful components like its file manager, text editor, power manager, clipboard manager (`clipman`), task manager, or settings daemon.
+- **Willingness to learn and patience**, plus a bit of resourcefulness with search engines when troubleshooting.
+- **Persistence**—don't give up too easily!
+- **Some great music** to keep you company.
+- **A cup of coffee** :coffee:
 
 ## Installation
-- **First, install i3 of course** <br />
-`sudo apt-get install i3` <br />
-It will give You i3-wm, dunst, i3lock, i3status, and suckless-tools.
-If i3-wm, dunst, i3lock, i3status, and suckless-tools are not installed automatically, just install them manually. <br />
-`sudo apt-get install i3-wm dunst i3lock i3status suckless-tools` <br />
 
-- Then install some additional packages to make your desktop enjoyable <br />
-`sudo apt-get install hsetroot rxvt-unicode xsel lxappearance scrot`
+1. **Install i3**
 
-- I use CMUS Music Player, Ranger File Manager, Vim Text Editor, and Fish Interactive Shell. If you're interested, also install them (optional). I also put my configurations of those apps in this repo. <br />
-`sudo apt-get install cmus ranger vim fish` <br />
-To activate Fish interative shell `sudo chsh -s /usr/bin/fish addy` (replace addy with your own username). Fish will be available after next login.
-I have written an article about Fish interactive shell [here](https://addy-dclxvi.github.io/post/fish-shell/).
+   ```bash
+   sudo apt install i3
+   ```
 
-## Explanations of Additional Packages
-- Hsetroot is a wallpaper handler. i3 has no wallpaper handler by default.
-- URxvt is a lightweight terminal emulator, part of *i3-sensible-terminal*.
-- Xsel is a program to access X clipboard. We need it to make copy-paste in URxvt available. Hit Alt+C to copy, and Alt+V to paste. 
-- LXAppearance is used for changing GTK theme icons, fonts, and some other preferences (Unnecessary if you already have Xfce Settings).
-- Scrot is for taking screenshoot. I use it in my configuration for Print Screen button.
-I set my Print Screen button to take screenshoot using scrot, then automatically open it any installed image viewer. <br />
+   This metapackage installs `i3-wm`, `dunst`, `i3lock`, `i3status`, and `suckless-tools`. If any of those aren't installed automatically, install them explicitly:
 
-## Copying Configurations
-`git clone https://github.com/addy-dclxvi/i3-starterpack.git` <br />
+   ```bash
+   sudo apt install i3-wm dunst i3lock i3status suckless-tools
+   ```
 
-Or if You don't have git package installed, and have no willing to install it. 
-Just use download as zip button on the top-right of this page, then extract it.
-After that, Open *i3-starterpack* folder. Then copy the configurations to your home.
-I mean if it's on *i3-starterpack/.config/i3/config*, copy it to *~/.config/i3/*.
-If the folder doesn't exist on your home, just make it.
-Do the same with all of the files inside *i3-starterpack* folder.
-My dotfiles contains font, so refresh your fontconfig cache `fc-cache -fv` after You copy the font. <br />
+2. **Install recommended utilities**
 
-**Note :** You can deploy this repository recursively using 
-`git clone https://github.com/addy-dclxvi/i3-starterpack.git && cp -a i3-starterpack/. ~`
-but I recommend You to copy the configuration files one by one to make yourself have more control.
+   ```bash
+   sudo apt install hsetroot rxvt-unicode xsel lxappearance scrot
+   ```
 
-## Inspect and Edit The Configurations Files
-- **~/.config/i3/config** <br />
-This is the main configuration file of i3 window manager. Contains keybinding, autostart, colors, and window rules.
-I suggest You to leave it default for now. I will explain it later. <br />
-- **~/.config/i3status/config** <br />
-This is the statusline configuration for i3bar, top right part of i3bar. I set it to load many module by default.
-It looks like christmast tree. So, I suggest You to disable some module You don't need. <br />
+3. **Install optional terminal apps and shell**
+
+   I use **cmus** (music player), **Ranger** (file manager), **Vim** (text editor), and **Fish** (interactive shell), and I've included my configurations for them in this repository. If you'd like to use them as well:
+
+   ```bash
+   sudo apt install cmus ranger vim fish
+   ```
+
+   To set Fish as your default login shell, run:
+
+   ```bash
+   chsh -s /usr/bin/fish
+   ```
+
+   *(Or run `sudo chsh -s /usr/bin/fish <username>` with your own username.)* The change takes effect on your next login. If you'd like to read more about Fish, I wrote a short guide [here](https://addy-dclxvi.github.io/post/fish-shell/).
+
+## What the Additional Packages Do
+
+- **hsetroot** — Sets your desktop wallpaper (i3 does not manage wallpapers on its own).
+- **URxvt (`rxvt-unicode`)** — A lightweight terminal emulator automatically detected by `i3-sensible-terminal`.
+- **xsel** — Provides access to the X clipboard so copy-paste works smoothly in URxvt (`Alt + C` to copy, `Alt + V` to paste).
+- **LXAppearance** — Lets you change GTK themes, icons, fonts, and appearance settings (unnecessary if you're already using `xfce4-settings`).
+- **scrot** — Takes screenshots. In my config, pressing `Print Screen` captures a screenshot with `scrot` and opens it in your default image viewer.
+
+## Copying the Configuration Files
+
+Clone this repository:
+
+```bash
+git clone [https://github.com/addy-dclxvi/i3-starterpack.git](https://github.com/addy-dclxvi/i3-starterpack.git)
 ```
-order += "load"
-order += "cpu_temperature 0"
-order += "wireless wlp2s0"
-order += "volume master"
-order += "battery 0"
-order += "time"
-```
-You can remove or comment out the module You want to disable. <br />
-Then now You have to configure the variable. Don't forget to change both in *order* list and in function list. <br />
 
-## Update 31 July 2018
-And remember, i3status supports Pango Markup. Not many customization options, but still interesting.
-Here is my current i3status customization (I remove the lines I don't use instead comment them out). <br />
+If you don't have `git` installed and prefer not to install it, click **Code → Download ZIP** at the top of this repository page and extract the archive.
 
+Open the `i3-starterpack` directory and copy the configuration files into your home directory (`~`), preserving their folder structure—for example, copy `i3-starterpack/.config/i3/config` to `~/.config/i3/config` (create any missing directories if needed). Because this repository includes custom fonts, refresh your font cache afterward:
+
+```bash
+fc-cache -fv
 ```
+
+> **Note:** You can deploy everything at once with:
+> ```bash
+> git clone [https://github.com/addy-dclxvi/i3-starterpack.git](https://github.com/addy-dclxvi/i3-starterpack.git) && cp -a i3-starterpack/. ~
+> ```
+> However, I recommend copying the files one by one so you have full control and don't unintentionally overwrite your existing dotfiles.
+
+## Inspecting and Editing the Configuration Files
+
+- **`~/.config/i3/config`**
+  The main configuration file for i3, containing keybindings, autostart commands, colors, and window rules. I suggest leaving it at its defaults for now—we'll walk through customizing it below.
+
+- **`~/.config/i3status/config`**
+  The statusline configuration for the right side of `i3bar`. By default, it loads several modules—which can make the bar look a bit like a Christmas tree—so feel free to remove or comment out any modules you don't need:
+
+  ```text
+  order += "load"
+  order += "cpu_temperature 0"
+  order += "wireless wlp2s0"
+  order += "volume master"
+  order += "battery 0"
+  order += "time"
+  ```
+
+  Next, adjust the module variables to match your hardware. Make sure any module you add or remove is updated in both the `order` list and its corresponding configuration block.
+
+### i3status Pango Markup Example (Update: July 31, 2018)
+
+`i3status` supports Pango markup, which opens up some fun styling options for the bar. Here is my `i3status` configuration (with unused modules removed rather than commented out):
+
+```text
 general {
 	output_format = "i3bar"
 	colors = false
@@ -168,46 +199,51 @@ time {
 }
 ```
 
-## i3status Variables
-- My wireless interface is *wlp2s0*, You can find yours by `/sbin/iwconfig` or `iwconfig` or `ip a` command.
-- My battery id is *BAT0*, You can find yours by `ls /sys/class/power_supply/` command.
-- My volume mixer is Alsa, probably also work for You. If not, You can see the [manual page](https://i3wm.org/docs/i3status.html#_volume) to configure PulseAudio.
-- To use CPU temperature, You need your CPU temperature path. 
-If `/sys/class/thermal/thermal_zone0/temp` doesn't work try `/sys/devices/platform/coretemp.0/temp1_input`. Still doesn't work? Try `/sys/class/thermal/thermal_zone1/temp`.
-- You can add more module, just read the manual page `man i3status`. <br />
+### Checking Your `i3status` Hardware Variables
+
+- **Wireless interface:** Mine is `wlp2s0`. Find yours with `ip a` or `iwconfig`.
+- **Battery ID:** Mine is `BAT0`. Check yours with `ls /sys/class/power_supply/`.
+- **Volume mixer:** Configured for ALSA (`default` / `Master`), which works out of the box on many setups. If you use PulseAudio or PipeWire, check the [i3status volume documentation](https://i3wm.org/docs/i3status.html#_volume).
+- **CPU temperature path:** If `/sys/class/thermal/thermal_zone0/temp` doesn't work on your machine, try `/sys/devices/platform/coretemp.0/temp1_input` or `/sys/class/thermal/thermal_zone1/temp`.
+- **More modules:** Check `man i3status` for additional built-in modules and options.
 
 ## Launching i3
-Logout your current session. Then login again with i3 session. <br />
 
-## Some Cheatsheet
-My keybind is pretty weird, I'm more focus on easy to memorize,
-and essential operations can be handled using left hand only.
-So it's easier to use softwares that need mouse like image editor, office suite, and web browser. <br />
-- **Super + D** Launch dmenu program launcher (replacement of start menu)
-- **Super + Enter** Launch i3-sensible-terminal, URxvt in this case
-- **Super + Arrow** Change focused window, if You have two or more windows in the workspace
-- **Super + Shift + Arrow** Send focused window to another edge of the screen, if You have two or more windows in the workspace
-- **Super + H** and **Super + V** Change split direction to horizontal or vertical
-- **Super + S** Change split direction, if You already have splitted windows
-- **Super + Space** Float the window, hit it again to back to tiling mode
-- **Super + 1-6** Switch to workspace 1-6
-- **Super + Shift + 1-6** Send the focused window to workspace 1-6 
-- **Super + Control + Left/Right** Switch to previous or next workspace. Only works if You have 2 workspace opened
-- **Super + R** Resize mode. In resize mode, hit Arrow keys to do resizing. Hit Enter to back to normal mode
-- **Super + C** or **Alt + F4** Close window
-- **Super + Q** Quit i3wm
-- **Super + L** Lockscreen. To unlock, type your user password then hit Enter
-- **Super + Backspace** Fully reload the configuration file. Hit this after do some modifications in the config file
-- More keybind look on the configuration file.
+Log out of your current desktop session, choose **i3** from your login screen (display manager), and log back in.
 
-## Now What?
-Edit the configuration to make it suitable for you, of course. 
-Maybe change some keybind, autostart apps, window rules, and more You can find on 
-[i3 official documentations](https://i3wm.org/docs/userguide.html).
-Also, make yourself getting used with keybinds. It is faster than using mouse.
-If you want to change the keybind but don't know the button name,
-you can use [xev](https://linux.die.net/man/1/xev). <br />
-```
+## Keybinding Cheatsheet
+
+My keybindings might seem a little unconventional—I designed them to be easy to memorize and reachable with the left hand alone, so my right hand can stay on the mouse when using apps like image editors, office suites, and web browsers.
+
+| Shortcut | Action |
+| :--- | :--- |
+| `Super + D` | Launch `dmenu` application launcher (Start menu replacement) |
+| `Super + Enter` | Launch `i3-sensible-terminal` (URxvt in this setup) |
+| `Super + Arrow` | Move focus between windows in the current workspace |
+| `Super + Shift + Arrow` | Move the focused window to another edge of the screen |
+| `Super + H` / `Super + V` | Set the next split direction to horizontal or vertical |
+| `Super + S` | Toggle split direction on already-split windows |
+| `Super + Space` | Toggle floating mode for the focused window |
+| `Super + 1–6` | Switch to workspaces 1–6 |
+| `Super + Shift + 1–6` | Move the focused window to workspaces 1–6 |
+| `Super + Ctrl + Left/Right` | Switch to the previous or next workspace (when at least two workspaces are open) |
+| `Super + R` | Enter resize mode (use `Arrow` keys to resize, then press `Enter` or `Esc` to exit) |
+| `Super + C` or `Alt + F4` | Close the focused window |
+| `Super + Q` | Exit i3 |
+| `Super + L` | Lock the screen (type your password and press `Enter` to unlock) |
+| `Super + Backspace` | Reload the i3 configuration file after making edits |
+
+For the complete list of bindings, check `~/.config/i3/config`.
+
+## Customizing Your Setup
+
+Once you're up and running, tweak the configuration to fit your workflow! You can adjust keybindings, autostart programs, window rules, and more—check out the [official i3 documentation](https://i3wm.org/docs/userguide.html) for full details.
+
+Take some time to get used to the keybindings; once they become muscle memory, navigating is much faster than reaching for the mouse. If you want to bind a key and aren't sure what its X11 key name is, you can inspect it using [xev](https://linux.die.net/man/1/xev).
+
+### Volume and Brightness Keys
+
+```text
 # change volume and brightness
 bindsym XF86AudioRaiseVolume exec amixer -q set Master 5%+
 bindsym XF86AudioLowerVolume exec amixer -q set Master 5%-
@@ -215,41 +251,47 @@ bindsym XF86AudioMute exec amixer set Master toggle
 bindsym XF86MonBrightnessUp exec brightnessctl set 5%+
 bindsym XF86MonBrightnessDown exec brightnessctl set 5%-
 ```
-I use Amixer to change my volume. If it doesn't work for You, change it with Pactl, Pamixer, or anything else.
-Just ask Google how to control volume via command line. <br />
-```
+
+I use `amixer` to control volume. If that doesn't work on your system, swap it out for `pactl`, `pamixer`, or whatever audio utility your setup uses.
+
+### Application Shortcuts
+
+```text
 # common apps keybinds
 bindsym Print exec scrot 'Cheese_%a-%d%b%y_%H.%M.png' -e 'xdg-open ~/$f'
 bindsym $super+l exec i3lock -i ~/.lock.png
 bindsym $super+w exec firefox
 bindsym $super+e exec thunar
 ```
-I set keybind to launch my frequently used apps, you can remove what You don't need. 
-And add what do You need. **Note:** i3lock need png image <br />
-```
-# autostart
-exec --no-startup-id hsetroot -center ~/.wallpaper.png
-```
-Maybe You want to add some programs to your autostart, like network manager applet, clipboard manager, power manager, conky, and some goodies.
-Probably your network manager applet is nm-applet. So, if want to use it, add `exec --no-startup-id nm-applet &` (exec --no-startup-id means the program will be executed without changing the mouse cursor to circle shape or loading, ampersand means run the command in the background then execute next command without waiting the current command finished).
-It will be loaded on next login. I don't put it on my autostart, because usually I only launch it from terminal when I want to switch SSID.
-And if You come from Xfce maybe You want use its setting daemon.
-Add `exec --no-startup-id xfsettingsd &`.
-You will have some Xfce advantage, like mouse settings, appearance settings (LXAppearance will be overiden by this),
-font settings, and some other advantage. But it will cost a thing, slightly reduce the performance.
-And if the window rendering looks broken, maybe you'll also need to install a compositor like
-[compton](https://manpages.debian.org/bookworm/compton/compton.1.en.html) or [picom](https://manpages.debian.org/unstable/picom/picom.1.en.html)
-then add it to autostart. With compositor you'll get more advantage like transparancy and window animation. <br />
-```
-# autostart
-exec --no-startup-id hsetroot -center ~/.wallpaper.png
-exec --no-startup-id nm-applet &
-exec --no-startup-id xfsettingsd &
-exec --no-startup-id compton &
 
+Feel free to remove the shortcuts you don't need and add ones for your own favorite apps. *(**Note:** `i3lock` requires a PNG image.)*
+
+### Autostart Applications
+
+```text
+# autostart
+exec --no-startup-id hsetroot -center ~/.wallpaper.png
 ```
-Next is window rules. i3 has abilities to assign workspace for certain programs, make the window floating by default, make the launched window steals the focus, etc.
+
+You can also autostart helpful background utilities such as a network applet, clipboard manager, power manager, or `conky`:
+
+- **NetworkManager applet:** Add `exec --no-startup-id nm-applet` (`--no-startup-id` prevents the mouse cursor from staying stuck in a spinning "loading" state). I leave it out of my autostart since I usually connect via terminal when switching networks.
+- **Xfce settings daemon:** If you came from Xfce, adding `exec --no-startup-id xfsettingsd` brings over your Xfce mouse, font, and appearance settings (note that this overrides LXAppearance, at a slight memory/CPU cost).
+- **Compositor:** If you experience screen tearing or want transparency and window animations, install [compton](https://manpages.debian.org/bookworm/compton/compton.1.en.html) or [picom](https://manpages.debian.org/unstable/picom/picom.1.en.html) and add it to your autostart.
+
+```text
+# autostart
+exec --no-startup-id hsetroot -center ~/.wallpaper.png
+exec --no-startup-id nm-applet
+exec --no-startup-id xfsettingsd
+exec --no-startup-id compton
 ```
+
+### Window Rules
+
+i3 lets you assign specific applications to workspaces, force windows to open in floating mode, or focus windows automatically when launched (you can find a window's `class` name by running `xprop`):
+
+```text
 # window rules, you can find the window class using xprop
 for_window [class=".*"] border pixel 4
 assign [class=URxvt] 1:I
@@ -262,26 +304,24 @@ for_window [class=Viewnior|feh|Audacious|File-roller|Lxappearance|Lxtask|Pavucon
 for_window [class=URxvt|Firefox|Geany|Evince|Soffice|libreoffice*|mpv|Ghb|Xfburn|Gimp*|Inkscape|Vlc|Lxappearance|Audacity] focus
 for_window [class=Xfburn|GParted|System-config-printer.py|Lxtask|Pavucontrol|Exo-helper*|Lxrandr|Arandr] focus
 ```
-That's my window rules. I use it to group apps on several workspace.
-- Workspace 1 for Terminals
-- Workspace 2 for Web
-- Workspace 3 for File Manager
-- Workspace 4 for Office
-- Workspace 5 for Multimedia
-- Workspace 6 for Settings <br />
 
-And I set some apps to launch in floating mode. You can make your own rules of course.
-Maybe my window rules isn't efficient for You. My workspaces are only six, and it's more than enough for me. <br />
+In this original layout, my six workspaces are organized by task:
+1. Terminal
+2. Web
+3. File Manager
+4. Office
+5. Multimedia
+6. Settings
 
-**Update 2024 August** Now I no longer use window rules to assign workspace for certains programs.
-Now my configuration looks like this.
-```
-for_window [class=Eog|Sxiv|feh|mpv|Vlc|File-roller|Xarchiver] floating enable
-for_window [class=Eog|Sxiv|feh|mpv|Vlc|File-roller|Xarchiver] focus
-```
+> **Update (August 2024):** I no longer assign applications to specific workspaces automatically. Instead, I only set floating and focus rules for lightweight viewers and archive tools:
+> ```text
+> for_window [class=Eog|Sxiv|feh|mpv|Vlc|File-roller|Xarchiver] floating enable
+> for_window [class=Eog|Sxiv|feh|mpv|Vlc|File-roller|Xarchiver] focus
+> ```
 
-Now let's see the panel coloring
-```
+### Panel and Window Border Colors
+
+```text
 # panel
 bar {
 	status_command i3status
@@ -301,13 +341,12 @@ bar {
 	inactive_workspace #141c21 #141c21 #93a1a1
 	urgent_workspace #141c21 #b08500 #93a1a1
 	}
-}  
+}
 ```
-That's my panel colour. I set it has a black background, with white color for workspace name.
-Active workspace is highlighted by red colour, and urgent workspace will be highlighted with yellow colour.
-If one of your workspaces is highlighted with yellow colour, it means that workspace needs an attention.
-You can modify it by yourself of course. <br />
-```
+
+This gives the panel a dark background with light workspace labels: the focused workspace is highlighted in red, and any workspace with an urgent notification turns yellow so you know it needs attention.
+
+```text
 # colour of border, background, text, indicator, and child_border
 client.focused #d12f2c #263640 #93a1a1 #696ebf #2587cc1
 client.focused_inactive #263640 #b08500 #93a1a1 #263640 #263640
@@ -316,262 +355,253 @@ client.urgent #263640 #b08500 #93a1a1 #263640 #263640
 client.placeholder #263640 #b08500 #93a1a1 #263640 #263640
 client.background #263640
 ```
-That's my settings of window border colour. 
-I set the focused window border to blue, and unfocused window border to black.
-On focused window, the purple border means splitting direction. 
-If the purple border is on the right, that means if You launch a new window on that workspace, it will be launched on the right of current focused window.
-You can change the splitting direction to bottom using **Super + V**. If You want to split to right again, hit **Super + H**.
-If You unsatisfied with it, just modify it :wink: <br />
 
-## That's For Now
-I think, this is quite enough for a starter. You can improve it by yourself. <br />
-Thanks for reading! :blush:
+For window borders, the focused window has a blue border and unfocused windows have dark borders. On the focused window, the purple edge indicator shows the current split direction: if the purple indicator is on the right edge, the next window you open will spawn to the right. Press `Super + V` to switch the split direction to the bottom, or `Super + H` to switch it back to the right. Feel free to customize any of these colors to your taste :wink:
 
-## Update 1 August 2024
+## Wrapping Up
 
-I put some changes to my i3 setup.
+That should be plenty to get you started—have fun making it your own! Thanks for reading :blush:
 
-- I change the colorscheme
-- I change the statusbar
-- I cleanup the window rules
-- I change some keybinds
-- I change the fonts (included in the repo)
-- I change the default apps
-- And others. Please read the config before use.
+---
 
-I also made a light theme and put it in [leaf](https://github.com/addy-dclxvi/i3-starterpack/tree/leaf) branch.
+## Changelog & Branch Updates
 
-### Preview
-![clean](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/clean.png) </br>
-**Clean** Without any window opened
+### Update — August 1, 2024
 
-![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/floating.png) </br>
-**Floating** Opening *Vim, Cmus, and Ranger* in floating mode for show off. The bottom line is *i3-dmenu-desktop*.
+I made several updates to my i3 setup:
+- Refreshed the colorscheme and statusbar
+- Cleaned up the window rules
+- Updated several keybindings and default applications
+- Added new fonts (included in the repository)
 
-![tiling-two](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/tiling-two.png) </br>
-**Tiling** With two windows opened
+Please read through the configuration files before applying them. I also created a light theme on the [`leaf`](https://github.com/addy-dclxvi/i3-starterpack/tree/leaf) branch.
 
-![tiling-three](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/tiling-three.png) </br>
-**Tiling** With three windows opened
+#### Preview (`leaf` branch)
 
-![gimp](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/gimp.png) </br>
-![monocle](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/monocle.png) </br>
-**Monocle** One windows opened, the gaps and borders are automatically disappeared, so no space wasted
+![clean](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/clean.png)
 
-![fullscreen](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/fullscreen.png) </br>
-**Fullscreen** Using *Super + F*. The gaps, borders, and statusbar disappeared for maximum reading experience
+**Clean** — No open windows.
 
-![dunst](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/dunst.png) </br>
-Dunst notification daemon, slightly misplaced to the right.
-I tried to change the coordinate from the config file but it's no longer working.
-They said it's depreciated.
+![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/floating.png)
 
-![lockscreen](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/lockscreen.png) </br>
-**Lockscreen** using i3lock
+**Floating** — Vim, `cmus`, and Ranger in floating mode, with `i3-dmenu-desktop` along the bottom.
 
-**Note** I make my terminal background has lines by using [~/.pixmap.png](https://github.com/addy-dclxvi/i3-starterpack/blob/update-24.08/.pixmap.png)
-as tiled terminal background image. Declared in [~/.Xresources](https://github.com/addy-dclxvi/i3-starterpack/blob/4463f9b38a965c6f240ad970fb464b5815e822f7/.Xresources#L4).
-If your want to use it, replace addy in line number four with your own username.
+![tiling-two](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/tiling-two.png)
 
-## Update 22 August 2024
-I try my config in openSUSE (VM) and the statusline looks broken.
-The markup of time is not processed. The solution is to use **tztime** format instead of **time**
+**Tiling (Two Windows)**
+
+![tiling-three](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/tiling-three.png)
+
+**Tiling (Three Windows)**
+
+![gimp](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/gimp.png)
+![monocle](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/monocle.png)
+
+**Single Window** — When only one window is open, gaps and borders disappear automatically so no screen space is wasted.
+
+![fullscreen](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/fullscreen.png)
+
+**Fullscreen (`Super + F`)** — Hides gaps, borders, and the statusbar for distraction-free viewing.
+
+![dunst](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/dunst.png)
+
+**Dunst** — Notification daemon (slightly offset from the right edge, as coordinate positioning in `dunstrc` was deprecated).
+
+![lockscreen](https://github.com/addy-dclxvi/i3-starterpack/blob/leaf/screenshots/lockscreen.png)
+
+**Lockscreen** — Locked using `i3lock`.
+
+> **Note:** I added subtle scanlines to my terminal background using [`.pixmap.png`](https://github.com/addy-dclxvi/i3-starterpack/blob/update-24.08/.pixmap.png) as a tiled background image, configured in [`.Xresources`](https://github.com/addy-dclxvi/i3-starterpack/blob/4463f9b38a965c6f240ad970fb464b5815e822f7/.Xresources#L4). If you want to use it, replace `addy` on line 4 with your own username.
+
+### Update — August 22, 2024
+
+When testing my configuration in an openSUSE VM, the statusline looked broken because Pango markup wasn't being parsed inside the `time` module. Switching from `time` to `tztime` resolves the issue:
 
 <video src="https://github.com/user-attachments/assets/ee55d4ff-74ca-4f2e-9429-be7aee706562"></video>
 
-(In the video I also disable battery, temperature, and wifi since it's a VM).
+*(In the video above, battery, temperature, and Wi-Fi modules are disabled since it's running inside a VM.)*
 
-In the **order** zone :
-```
+In the `order` section:
+
+```text
 order += "tztime local"
 ```
 
-In the function zone :
-```
+In the module definition:
+
+```text
 tztime local {
 	format = "<span background='#289c93'>    </span><span background='#bfbaac'>  %time  </span>"
 	format_time = "%b %d at %H:%M"
 }
 ```
-## Update 29 August 2024
-Doing minimal install is getting harder, I have problems with Network Manager on Debian Bookworm.
-On previouses Debian versions, I only need to install proprietary Atheros driver
-then my wifi card will be automatically managed by Network Manager.
-I only need to open **nmtui** to connect to my wifi.
-But now, my wifi card won't appear in **nmtui**.
-When I try Debian Bookwork Gnome Live CD, the wifi working out of the box.
-It seems that on minimal install, Network Manager needs to be configured manually.
-Other than network manager, I also have other issues.
-And too lazy to solve them all,
-so now I use ISO file with complete desktop environment instead of DE-less ISO like usual.
 
-And for ISO with complete desktop environtment,
-I prefer Fedora or openSUSE than Debian because they have better package selection.
-Debian put too many unimportant softwares on default Gnome or KDE install.
+### Update — August 29, 2024
 
-Now, I use openSUSE default install (KDE) then install some packages I need.
+Minimal installs have gotten trickier for me—I ran into NetworkManager issues on Debian Bookworm where my Atheros Wi-Fi card wouldn't appear in `nmtui` even after installing the proprietary firmware, whereas the Debian Bookworm GNOME Live CD worked out of the box. Rather than debugging every missing desktop service manually, I decided to start from a full desktop environment ISO instead.
 
-```
+For a full desktop install, I prefer Fedora or openSUSE over Debian due to their cleaner default package selection. I'm currently running openSUSE (KDE) and installing my i3 packages on top:
+
+```bash
 sudo zypper install i3 rxvt-unicode xsel ranger cmus hsetroot caca-utils git highlight fish brightnessctl
 sudo zypper install opi && sudo opi codecs
 sudo chsh -s /usr/bin/fish addy
-git clone https://github.com/addy-dclxvi/i3-starterpack
+git clone [https://github.com/addy-dclxvi/i3-starterpack](https://github.com/addy-dclxvi/i3-starterpack)
 cd i3-starterpack
 git checkout aeroplane
 cp -a . ~
 ```
 
-### Preview
-My current openSUSE setup. I put it in [aeroplane](https://github.com/addy-dclxvi/i3-starterpack/tree/aeroplane) branch.
-Of course it's also work on other distros. The only differences are
-- Aliases in the fish config, replacing commands related with APT with Zypper
-- Shortcut of common apps in i3 config, I utilize apps that come with KDE. Like **Super+E** now open Dolphin.
-- Autostart in i3 config too, I utilize apps that come with KDE. Like KDE keyring and KDE Polkit. I don't autostart KDE power manager because I cannot wake my laptop after entering sleep mode.
+#### Preview (`aeroplane` branch)
+
+This openSUSE setup is available on the [`aeroplane`](https://github.com/addy-dclxvi/i3-starterpack/tree/aeroplane) branch. It works on other distributions too—the main differences are:
+- Fish aliases updated to use `zypper` instead of `apt`
+- Application shortcuts mapped to KDE apps (for example, `Super + E` now opens Dolphin)
+- Autostart entries using KDE components like KDE Keyring and KDE Polkit (I left out the KDE power manager because it prevented my laptop from waking from sleep)
 
 ![ufetch](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/aeroplane/preview/ufetch.png)
-
 ![ranger](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/aeroplane/preview/ranger.png)
-
 ![gimp](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/aeroplane/preview/gimp.png)
-
 ![vim](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/aeroplane/preview/vim.png)
-
 ![cmus](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/aeroplane/preview/cmus.png)
-
 ![lock](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/aeroplane/preview/lock.png)
 
-## Update 30 August 2024
-Some new themes
+### Update — August 30, 2024
 
-[canyon](https://github.com/addy-dclxvi/i3-starterpack/tree/canyon) branch
+Added a few new theme branches:
+
+#### [`canyon`](https://github.com/addy-dclxvi/i3-starterpack/tree/canyon) branch
 
 ![dmenu](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/canyon/preview/dmenu.png)
-
 ![cmus](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/canyon/preview/cmus.png)
-
 ![split](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/canyon/preview/split.png)
-
 ![lock](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/canyon/.lock.png)
 
-[wall](https://github.com/addy-dclxvi/i3-starterpack/tree/wall) branch
+#### [`wall`](https://github.com/addy-dclxvi/i3-starterpack/tree/wall) branch
 
 ![cmus](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/wall/preview/cmus.png)
-
 ![ranger](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/wall/preview/ranger.png)
-
 ![lock](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/wall/.lock.png)
 
-[pistachio](https://github.com/addy-dclxvi/i3-starterpack/tree/pistachio) branch
+#### [`pistachio`](https://github.com/addy-dclxvi/i3-starterpack/tree/pistachio) branch
 
 ![dmenu](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/pistachio/preview/dmenu.png)
-
 ![floating](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/pistachio/preview/floating.png)
-
 ![lock](https://raw.githubusercontent.com/addy-dclxvi/i3-starterpack/pistachio/.lock.png)
 
-## Update 13 September 2026
-Some new themes
+### Update — September 13, 2026
 
-[earlgrey](https://github.com/addy-dclxvi/i3-starterpack/tree/earlgrey) branch
+Added two more theme branches:
 
-![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/earlgrey/screenshots/floating.png) </br>
+#### [`earlgrey`](https://github.com/addy-dclxvi/i3-starterpack/tree/earlgrey) branch
+
+![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/earlgrey/screenshots/floating.png)
+
 **Floating**
 
-![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/earlgrey/screenshots/tiling.png) </br>
+![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/earlgrey/screenshots/tiling.png)
+
 **Tiling**
 
-Now I install i3wm on top of Mate and trying to use available Mate components like
-Mate Terminal, Mate Settings Daemon, Mate Polkit, and many others.
+In this setup, I installed `i3-wm` on top of MATE and reused MATE components such as MATE Terminal, MATE Settings Daemon, and MATE Polkit. MATE stores its application settings in `dconf`, which you can restore with:
 
-Mate stores app settings in dconf that can be restored using
-`dconf load / < dconf.ini` command.
+```bash
+dconf load / < dconf.ini
+```
 
-I also change the GTK Fonts from Poppins to Space Grotesk,
-because Space Grotesk is a font designed to work with Space Mono, the font I use in the Terminal.
+I also switched the GTK font from Poppins to **Space Grotesk** so it pairs nicely with **Space Mono** in the terminal. The colorscheme is **Earl Grey** by June Kelly.
 
-The colorscheme is Earl Grey by June Kelly.
+#### [`latte`](https://github.com/addy-dclxvi/i3-starterpack/tree/latte) branch
 
-[latte](https://github.com/addy-dclxvi/i3-starterpack/tree/latte) branch
+![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/latte/screenshots/floating.png)
 
-![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/latte/screenshots/floating.png) </br>
 **Floating**
 
-![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/latte/screenshots/tiling.png) </br>
+![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/latte/screenshots/tiling.png)
+
 **Tiling**
 
-The colorscheme is Catpuccin Latte by [Catpuccin Team](https://github.com/catppuccin).
+Uses the **Catppuccin Latte** colorscheme by the [Catppuccin Team](https://github.com/catppuccin).
 
-## Update 19 September 2026
-[vibrant](https://github.com/addy-dclxvi/i3-starterpack/tree/vibrant) branch
+### Update — September 19, 2026
 
-![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/floating.png) </br>
-**Floating** Now I add titlebar when the window is floating,
-it will  automatically disappear on tiling and fullscreen mode.
+#### [`vibrant`](https://github.com/addy-dclxvi/i3-starterpack/tree/vibrant) branch
 
-![gimp](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/gimp.png) </br>
-**Full Screen** GIMP editing photo of my last travel at Tretes Wonosalam Waterfall
+![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/floating.png)
 
-![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/tiling.png) </br>
+**Floating** — Added titlebars for floating windows; they still hide automatically in tiling and fullscreen modes.
+
+![gimp](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/gimp.png)
+
+**Fullscreen** — Editing a photo in GIMP from my recent trip to Tretes Wonosalam Waterfall.
+
+![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/tiling.png)
+
 **Tiling**
 
-![mpv](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/mpv.png) </br>
-**Full Screen & Floating**
+![mpv](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/mpv.png)
 
-![dmenu](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/dmenu.png) </br>
-**dmenu** Start Menu
+**Fullscreen & Floating**
 
-Mate app settings (including mate-terminal) can be restored using
-`dconf load / < dconf.ini` command.
+![dmenu](https://github.com/addy-dclxvi/i3-starterpack/blob/vibrant/screenshots/dmenu.png)
 
-A lot of things changed. Back to my own colorscheme and make it more readable,
-Add some scripts written in `fish` to make my life easier
-(like *screen_record, convert mkv_to_mp4, music downloader, colorscheme testing, modified ufetch,* etc.),
-changing ranger 'open-with' options, making colors in i3wm configurations more tidy
-(previously it's very messy'), hiding terminal apps from start menu,
-and many other things.
+**dmenu** — Start Menu.
 
-The wallpaper solid color looks weirdly bright on the screenshot 
-but it looks so soft in my ThinkPad X230.
-Maybe my screen is too dull.
+MATE application settings (including `mate-terminal`) can be restored using:
 
-## Update 29 September 2026
+```bash
+dconf load / < dconf.ini
+```
 
-Back to Debian.
+Quite a lot changed in this update:
+- Returned to my own custom colorscheme and improved its contrast and readability
+- Added several helper scripts written in `fish` (including `screen_record`, `mkv_to_mp4`, a music downloader, a colorscheme tester, and a modified `ufetch`)
+- Updated Ranger's `open-with` associations
+- Cleaned up the color definitions in the i3 configuration file
+- Hid terminal-only applications from the Start menu
 
-I miss bitmap font. So I install URxvt as terminal emulator then load my old bitmap fonts.
-The wallpaper handler and image viewer is now feh.
-Some of aliases in fish config are specific to Debian instead of openSUSE like in previous post.
-Other packages stays same.
+*(The solid wallpaper looks noticeably brighter in the screenshot than it does on my ThinkPad X230—probably because my laptop display is fairly muted!)*
 
-I put this setup in
-[skyscraper](https://github.com/addy-dclxvi/i3-starterpack/tree/skyscraper) branch
+### Update — September 29, 2026
 
-![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/floating.png) </br>
-**Floating** I add titlebar when the window is floating,
-it will  automatically disappear on tiling and fullscreen mode.
-The fetch script is modified ufetch rewritten as fish function.
+#### [`skyscraper`](https://github.com/addy-dclxvi/i3-starterpack/tree/skyscraper) branch
 
-![gimp](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/gimp.png) </br>
-**Full Screen** GIMP editing photo of my last travel at Tretes Wonosalam Waterfall
+Back on Debian! I missed bitmap fonts, so I switched back to URxvt as my terminal emulator and loaded my old bitmap fonts. I'm now using `feh` for both setting wallpapers and viewing images, and updated the Fish aliases back to Debian commands while keeping the rest of the packages the same.
 
-![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/tiling.png) </br>
+![floating](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/floating.png)
+
+**Floating** — Floating windows keep their titlebars, while tiling and fullscreen modes hide them automatically. The fetch script is a modified `ufetch` rewritten as a Fish function.
+
+![gimp](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/gimp.png)
+
+**Fullscreen** — Editing a photo in GIMP from my trip to Tretes Wonosalam Waterfall.
+
+![tiling](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/tiling.png)
+
 **Tiling**
 
-![mpv](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/mpv.png) </br>
-**Full Screen & Floating**
+![mpv](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/mpv.png)
 
-![dmenu](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/dmenu.png) </br>
-**dmenu** Start Menu
+**Fullscreen & Floating**
 
-![lockscreen](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/lockscreen.png) </br>
-**i3lock** Lockscreen
+![dmenu](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/dmenu.png)
 
-![startpage](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/startpage.png) </br>
-**Fullscreen (Super + F)** Firefox with my startpage (included in ~/.startpage folder)
+**dmenu** — Start Menu.
 
-![libreoffice](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/libreoffice.png) </br>
-Just normal **Libre Office**, nothing special
+![lockscreen](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/lockscreen.png)
 
-Mate app settings (including mate-terminal) can be restored using
-`dconf load / < dconf.ini` command.
+**Lockscreen** — Locked using `i3lock`.
 
+![startpage](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/startpage.png)
+
+**Fullscreen (`Super + F`)** — Firefox displaying my custom startpage (included in `~/.startpage`).
+
+![libreoffice](https://github.com/addy-dclxvi/i3-starterpack/blob/skyscraper/preview/libreoffice.png)
+
+**LibreOffice** — Just regular LibreOffice, nothing fancy.
+
+MATE application settings can still be restored using:
+
+```bash
+dconf load / < dconf.ini
+```
